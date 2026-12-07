@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="Objets choisis et faits main, entre héritage et vie contemporaine.">
+  <title>L'Atelier Kivu — objets faits main, histoires vivantes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/theme.js" defer></script>
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="L'Atelier Kivu, accueil"><span class="brand-mark">K</span><span>L'ATELIER <b>KIVU</b></span></a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Navigation principale"><a href="#collection">La collection</a><a href="#coups-de-coeur">Coups de cœur</a><a href="#histoire">Notre histoire</a><a href="#contact">Contact</a></nav>
+    <div class="header-actions"><a class="bag-link" href="#collection">Explorer <span aria-hidden="true">↗</span></a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le thème sombre" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Mode sombre</span></button></div>
+  </header>
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> DES OBJETS, DES HISTOIRES</p><h1>La beauté du<br><em>fait main.</em></h1><p class="hero-intro">Des pièces singulières qui font entrer le geste, la matière et la lumière dans la maison.</p><a class="button button-dark" href="#collection">Découvrir la collection <span>↗</span></a><div class="hero-note"><span class="note-star">✳</span><span>Façonné avec soin,<br>choisi pour longtemps.</span></div></div>
+      <div class="hero-art"><div class="hero-sun"></div><div class="hero-image-frame"><img src="/assets/products/panier-moyo.svg" alt="Panier Moyo tressé à la main"></div><div class="hero-stamp">FAIT À LA MAIN<br><span>✳</span><br>AVEC CŒUR</div><p class="hero-caption">Matières naturelles<br>et savoir-faire vivant</p></div>
+      <div class="hero-side-label">KIVU · DEPUIS TOUJOURS</div>
+    </section>
+    <div class="ticker" aria-label="L'art du geste, la chaleur des matières, la beauté du quotidien"><div class="ticker-track" aria-hidden="true"><span>L'ART DU GESTE <i>✳</i> LA CHALEUR DES MATIÈRES <i>✳</i> LA BEAUTÉ DU QUOTIDIEN <i>✳</i></span><span>L'ART DU GESTE <i>✳</i> LA CHALEUR DES MATIÈRES <i>✳</i> LA BEAUTÉ DU QUOTIDIEN <i>✳</i></span></div></div>
+    <section class="featured section-wrap" id="vedette" aria-labelledby="featured-title">
+      <div class="featured-image" id="featured-image-switch" role="button" tabindex="0" aria-label="Afficher la pièce suivante"><img id="featured-image" src="/assets/products/panier-moyo.svg" alt="Produit vedette de la collection" loading="lazy"><span class="featured-image-hint" aria-hidden="true">Cliquer pour voir la suivante <span>→</span></span></div>
+      <div class="featured-copy">
+        <p class="eyebrow">LA PIÈCE VEDETTE</p>
+        <p class="load-state" id="featured-status" role="status">Chargement de la pièce vedette…</p>
+        <h2 id="featured-title">Une pièce <em>signature.</em></h2>
+        <p class="featured-description" id="featured-description">Découvrez la pièce mise à l’honneur dans notre collection.</p>
+        <div class="featured-bottom"><span class="featured-price" id="featured-price"></span><button class="button button-dark" id="featured-order" data-order="" type="button" disabled>Commander cette pièce <span>↗</span></button></div>
+      </div>
+    </section>    <section class="collection section-wrap" id="collection">
+      <div class="section-heading"><div><p class="eyebrow">LA SÉLECTION KIVU</p><h2>Des pièces à <em>garder.</em></h2></div><p>Petites séries, grandes histoires.<br>Chaque pièce a quelque chose à raconter.</p></div>
+      <label class="product-search">Rechercher une pièce<input id="product-search" type="search" placeholder="Nom ou description" autocomplete="off"></label><div class="filter-row" id="filters" aria-label="Filtrer les produits"><button class="filter-chip is-active" data-category="">Tout voir <span>06</span></button></div>
+      <p class="load-state" id="products-status" role="status">Les pièces arrivent…</p><div class="product-grid" id="product-grid"></div>
+    </section>
+    <section class="favorites section-wrap" id="coups-de-coeur" aria-labelledby="favorites-title">
+      <div class="section-heading"><div><p class="eyebrow">CHOISIES AVEC LE CŒUR</p><h2 id="favorites-title">Nos coups <em>de cœur.</em></h2></div><p>Les pièces que l’on aime<br>retrouver chez soi.</p></div>
+      <p class="load-state" id="favorites-status" role="status">Chargement des coups de cœur…</p>
+      <div class="product-grid" id="favorites-grid"></div>
+    </section>    <section class="story" id="histoire"><div class="story-shape" aria-hidden="true"><div class="story-disc">✳</div></div><div class="story-copy"><p class="eyebrow">UNE HISTOIRE DE RENCONTRES</p><h2>Du temps, des mains,<br><em>une âme.</em></h2><p>À l'Atelier Kivu, nous aimons les objets qui portent la trace de celles et ceux qui les ont faits. Nous réunissons des pièces sincères, façonnées en petite série, où les matières locales et les gestes transmis rencontrent des lignes d'aujourd'hui.</p><a class="text-link" href="#contact">Parlons de vos envies <span>↗</span></a></div><span class="story-number">01 — 04</span></section>
+    <section class="newsletter"><div><p class="eyebrow">UNE LETTRE DE TEMPS EN TEMPS</p><h2>Un peu de Kivu<br>dans votre boîte.</h2><p>Les nouveautés, les gestes d'atelier et les belles histoires — sans bruit.</p></div><form id="newsletter-form" class="newsletter-form"><label class="sr-only" for="newsletter-email">Votre adresse e-mail</label><input id="newsletter-email" name="email" type="email" placeholder="Votre adresse e-mail" required><button type="submit" aria-label="S'inscrire à la newsletter">S'inscrire <span>↗</span></button><p class="form-message" id="newsletter-message" role="status"></p></form></section>
+    <section class="contact section-wrap" id="contact"><div class="contact-heading"><p class="eyebrow">UN MOT, UNE QUESTION ?</p><h2>On vous <em>écoute.</em></h2><p>Une question sur une pièce ou une envie particulière ? Écrivez-nous.</p><div class="contact-details"><span>GOMA · RDC</span><span>Bonjour, avec plaisir.</span></div></div><form id="contact-form" class="contact-form"><label>Votre nom<input name="nom" autocomplete="name" required maxlength="140" placeholder="Ex. Alice"></label><label>Votre e-mail<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.com"></label><label>Votre message<textarea name="message" rows="4" required minlength="5" placeholder="Dites-nous tout..."></textarea></label><button class="button button-dark" type="submit">Envoyer le message <span>↗</span></button><p class="form-message" id="contact-message" role="status"></p></form></section>
+  </main>
+  <footer class="site-footer"><a class="brand brand-footer" href="#accueil"><span class="brand-mark">K</span><span>L'ATELIER <b>KIVU</b></span></a><p>Des objets faits main, des histoires vivantes.</p><span>© <span id="year"></span> L'Atelier Kivu by Resia Djonga</span><a href="/admin.html" class="back-top">Administration ↗</a><a href="#accueil" class="back-top">Retour en haut ↑</a></footer>
+  <dialog id="order-dialog" class="order-dialog"><form id="order-form"><button type="button" class="dialog-close" aria-label="Fermer">×</button><p class="eyebrow">UNE PIÈCE POUR VOUS</p><h2>Finaliser la <em>commande.</em></h2><p class="order-product" id="order-product"></p><input type="hidden" name="produit_id"><label>Votre nom<input name="nom" required maxlength="140" autocomplete="name" placeholder="Ex. Alice"></label><label>Votre e-mail<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="vous@exemple.com"></label><label>Téléphone <span class="optional">(facultatif)</span><input name="telephone" maxlength="40" autocomplete="tel" placeholder="Ex. +243 000 000 000"></label><label>Quantité<input name="quantite" type="number" min="1" max="99" value="1" placeholder="1" required></label><button class="button button-dark" type="submit">Confirmer la commande <span>↗</span></button><p class="form-message" id="order-message" role="status"></p></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

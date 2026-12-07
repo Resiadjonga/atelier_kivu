@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="960" viewBox="0 0 1440 960" role="img" aria-labelledby="title desc">
+  <title id="title">Workflow de la base de données de l’Atelier Kivu</title>
+  <desc id="desc">Diagramme des tables et clés étrangères : les catégories regroupent les produits, les clients passent des commandes, et les lignes de commande relient les commandes aux produits. Les messages de contact et abonnés sont autonomes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c47a39"/></marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#1a2b36" flood-opacity=".09"/></filter>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#243440}.title{font-family:Georgia,serif;font-size:38px;font-weight:700}.subtitle{font-size:17px;fill:#62717a}.card{fill:#fff;stroke:#d9e0e2;stroke-width:1.5;filter:url(#shadow)}.head{fill:#1c303b}.headtext{fill:#fff;font-size:20px;font-weight:700}.field{font-size:15px}.key{font-weight:700;fill:#a55a25}.connector{fill:none;stroke:#c47a39;stroke-width:3;marker-end:url(#arrow)}.rel{font-size:14px;font-weight:700;fill:#985b2e}.note{font-size:14px;fill:#62717a}.stepnum{fill:#d9773d}.stepnumtext{fill:#fff;font-size:16px;font-weight:700}.step{font-size:15px;font-weight:600}
+    </style>
+  </defs>
+  <rect width="1440" height="960" rx="22" fill="#f7f4ee"/>
+  <text x="72" y="78" class="title">Workflow de la base de données</text>
+  <text x="74" y="112" class="subtitle">L’Atelier Kivu · tables, clés étrangères et parcours d’une commande</text>
+
+  <!-- Relations: catégories vers produits -->
+  <path class="connector" d="M350 274 H425"/>
+  <text class="rel" x="357" y="254">1 → N</text>
+  <text class="note" x="354" y="300">categorie_id</text>
+
+  <!-- Relations: clients vers commandes -->
+  <path class="connector" d="M1215 355 V425"/>
+  <text class="rel" x="1230" y="394">1 → N</text>
+
+  <!-- Relations: commandes vers lignes -->
+  <path class="connector" d="M1080 520 H1035"/>
+  <text class="rel" x="1036" y="496">1 → N</text>
+  <text class="note" x="1034" y="548">commande_id</text>
+
+  <!-- Relations: produits vers lignes -->
+  <path class="connector" d="M590 430 V585 H700"/>
+  <text class="rel" x="603" y="565">1 → N</text>
+  <text class="note" x="610" y="607">produit_id</text>
+
+  <!-- categories -->
+  <g>
+    <rect class="card" x="70" y="205" width="280" height="170" rx="14"/>
+    <path d="M84 205h252a14 14 0 0 1 14 14v42H70v-42a14 14 0 0 1 14-14" fill="#1c303b"/>
+    <text class="headtext" x="94" y="239">categories</text>
+    <text class="field" x="94" y="286"><tspan class="key">PK</tspan><tspan dx="10">id</tspan></text>
+    <text class="field" x="94" y="317">nom (unique)</text>
+    <text class="note" x="94" y="348">Une catégorie classe plusieurs produits</text>
+  </g>
+
+  <!-- produits -->
+  <g>
+    <rect class="card" x="425" y="205" width="330" height="245" rx="14"/>
+    <path d="M439 205h302a14 14 0 0 1 14 14v42H425v-42a14 14 0 0 1 14-14" fill="#1c303b"/>
+    <text class="headtext" x="449" y="239">produits</text>
+    <text class="field" x="449" y="286"><tspan class="key">PK</tspan><tspan dx="10">id</tspan></text>
+    <text class="field" x="449" y="317"><tspan class="key">FK</tspan><tspan dx="10">categorie_id → categories.id</tspan></text>
+    <text class="field" x="449" y="348">nom · prix · stock</text>
+    <text class="note" x="449" y="390">Chaque produit appartient à une catégorie.</text>
+    <text class="note" x="449" y="414">Contrainte : stock et prix ≥ 0</text>
+  </g>
+
+  <!-- clients -->
+  <g>
+    <rect class="card" x="1080" y="185" width="280" height="170" rx="14"/>
+    <path d="M1094 185h252a14 14 0 0 1 14 14v42h-280v-42a14 14 0 0 1 14-14" fill="#1c303b"/>
+    <text class="headtext" x="1104" y="219">clients</text>
+    <text class="field" x="1104" y="266"><tspan class="key">PK</tspan><tspan dx="10">id</tspan></text>
+    <text class="field" x="1104" y="297">nom · email (unique)</text>
+    <text class="note" x="1104" y="328">Un client peut passer plusieurs commandes.</text>
+  </g>
+
+  <!-- commandes -->
+  <g>
+    <rect class="card" x="1080" y="425" width="280" height="190" rx="14"/>
+    <path d="M1094 425h252a14 14 0 0 1 14 14v42h-280v-42a14 14 0 0 1 14-14" fill="#1c303b"/>
+    <text class="headtext" x="1104" y="459">commandes</text>
+    <text class="field" x="1104" y="506"><tspan class="key">PK</tspan><tspan dx="10">id</tspan></text>
+    <text class="field" x="1104" y="537"><tspan class="key">FK</tspan><tspan dx="10">client_id → clients.id</tspan></text>
+    <text class="field" x="1104" y="568">total · statut · date</text>
+    <text class="note" x="1104" y="594">Une commande contient des lignes d’articles.</text>
+  </g>
+
+  <!-- lignes commande -->
+  <g>
+    <rect class="card" x="700" y="480" width="335" height="230" rx="14"/>
+    <path d="M714 480h307a14 14 0 0 1 14 14v42H700v-42a14 14 0 0 1 14-14" fill="#1c303b"/>
+    <text class="headtext" x="724" y="514">lignes_commande</text>
+    <text class="field" x="724" y="561"><tspan class="key">PK</tspan><tspan dx="10">id</tspan></text>
+    <text class="field" x="724" y="592"><tspan class="key">FK</tspan><tspan dx="10">commande_id → commandes.id</tspan></text>
+    <text class="field" x="724" y="623"><tspan class="key">FK</tspan><tspan dx="10">produit_id → produits.id</tspan></text>
+    <text class="field" x="724" y="654">quantite · prix_unitaire</text>
+    <text class="note" x="724" y="684">Table d’association commande ↔ produit</text>
+  </g>
+
+  <!-- Tables autonomes -->
+  <g>
+    <rect class="card" x="70" y="485" width="280" height="125" rx="14"/>
+    <text x="94" y="526" font-size="19" font-weight="700">messages_contact</text>
+    <text class="field" x="94" y="558">PK id · nom · email · message</text>
+    <text class="note" x="94" y="586">Table autonome</text>
+  </g>
+  <g>
+    <rect class="card" x="390" y="485" width="270" height="125" rx="14"/>
+    <text x="414" y="526" font-size="19" font-weight="700">abonnes</text>
+    <text class="field" x="414" y="558">PK id · email (unique)</text>
+    <text class="note" x="414" y="586">Table autonome</text>
+  </g>
+
+  <!-- Process strip -->
+  <rect x="70" y="760" width="1290" height="145" rx="18" fill="#e9e2d7"/>
+  <text x="96" y="795" font-size="18" font-weight="700">PARCOURS D’UNE COMMANDE</text>
+  <g transform="translate(96 826)">
+    <circle class="stepnum" cx="14" cy="14" r="14"/><text class="stepnumtext" x="9" y="20">1</text>
+    <text class="step" x="38" y="20">Trouver / enregistrer le client</text>
+  </g>
+  <g transform="translate(405 826)">
+    <circle class="stepnum" cx="14" cy="14" r="14"/><text class="stepnumtext" x="9" y="20">2</text>
+    <text class="step" x="38" y="20">Créer la commande</text>
+  </g>
+  <g transform="translate(650 826)">
+    <circle class="stepnum" cx="14" cy="14" r="14"/><text class="stepnumtext" x="9" y="20">3</text>
+    <text class="step" x="38" y="20">Ajouter une ligne par produit</text>
+  </g>
+  <g transform="translate(970 826)">
+    <circle class="stepnum" cx="14" cy="14" r="14"/><text class="stepnumtext" x="9" y="20">4</text>
+    <text class="step" x="38" y="20">Vérifier le stock, calculer le total</text>
+  </g>
+  <text class="note" x="96" y="882">Une commande peut contenir des produits de plusieurs catégories. messages_contact et abonnes stockent leurs données indépendamment.</text>
+</svg>
