@@ -16,13 +16,20 @@ router.post('/',async(req,res,next)=>{
     
     if(!nom||!isEmail(email)||!Array.isArray(articles)||!articles.length||articles.length>20)
         return res.status(400).json({erreur:'Fournis ton nom, un e-mail valide et au moins un article.'});
-    const ids=new Set();for(const a of articles){const id=Number(a.produit_id),q=Number(a.quantite);
-        if(!Number.isInteger(id)||id<1||!Number.isInteger(q)||q<1||q>99||ids.has(id))return res.status(400).json({erreur:'Chaque article doit avoir un identifiant valide et une quantité entre 1 et 99.'});ids.add(id);
+    const ids=new Set();
+    for(
+        const a of articles
+    ){
+            const id=Number(a.produit_id),q=Number(a.quantite);
+        if(!Number.isInteger(id)||id<1||!Number.isInteger(q)||q<1||q>99||ids.has(id))
+            return res.status(400).json({erreur:'Chaque article doit avoir un identifiant valide et une quantité entre 1 et 99.'});
+        ids.add(id);
     }
     const db=await pool.connect();
     
     try{
-        await db.query('BEGIN');const cl=await db.query('INSERT INTO clients(nom,email,telephone) VALUES($1,$2,$3) ON CONFLICT(email) DO UPDATE SET nom=EXCLUDED.nom,telephone=EXCLUDED.telephone RETURNING id',[nom,email,telephone||null]);
+        await db.query('BEGIN');
+        const cl=await db.query('INSERT INTO clients(nom,email,telephone) VALUES($1,$2,$3) ON CONFLICT(email) DO UPDATE SET nom=EXCLUDED.nom,telephone=EXCLUDED.telephone RETURNING id',[nom,email,telephone||null]);
         const order=await db.query("INSERT INTO commandes(client_id,total,statut) VALUES($1,0,'en_attente') RETURNING id",[cl.rows[0].id]);
         let total=0;
         for(
@@ -37,6 +44,12 @@ router.post('/',async(req,res,next)=>{
                 return res.status(found.rows.length?409:404).json({erreur:found.rows.length?'Stock insuffisant pour le produit '+id+'.':'Produit introuvable : '+id+'.'});}
                 const price=Number(p.rows[0].prix);total+=price*qty;
                 await db.query('INSERT INTO lignes_commande(commande_id,produit_id,quantite,prix_unitaire) VALUES($1,$2,$3,$4)',[order.rows[0].id,id,qty,price]);}await db.query('UPDATE commandes SET total=$1 WHERE id=$2',[total,order.rows[0].id]);
-                await db.query('COMMIT');res.status(201).json({message:'Commande enregistrée. Merci !',commande_id:order.rows[0].id,total:Number(total.toFixed(2))});}catch(e){
-                    await db.query('ROLLBACK');next(e);}finally{db.release();}});module.exports=router;
+                await db.query('COMMIT');
+                res.status(201).json({message:'Commande enregistrée. Merci !',commande_id:order.rows[0].id,total:Number(total.toFixed(2))});}
+                catch(e){
+                await db.query('ROLLBACK');
+                next(e);
+            }
+            finally{db.release();}});
+            module.exports=router;
 
