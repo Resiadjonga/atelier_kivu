@@ -1,4 +1,5 @@
-const router=require('express').Router(),pool=require('../db.js'),{clean,isEmail}=require('../helpers.js'),{requireAdmin}=require('../admin-auth.js');
+const router=require('express').Router(),
+pool=require('../db.js'),{clean,isEmail}=require('../helpers.js'),{requireAdmin}=require('../admin-auth.js');
 router.get('/:id',requireAdmin,async(req,res,next)=>{if(!/^\d+$/.test(req.params.id))return res.status(400).json({erreur:'Identifiant de commande invalide.'});
 try{
     const {rows}=await pool.query(`SELECT c.id AS commande_id,
