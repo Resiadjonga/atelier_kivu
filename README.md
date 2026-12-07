@@ -1,6 +1,6 @@
 # L'Atelier Kivu — Partie 2
 
-Boutique artisanale réalisée avec PostgreSQL, Node.js, Express et JavaScript. Le catalogue, la pièce vedette et les coups de cœur viennent de l'API; contact, newsletter et commandes sont enregistrés en base.
+Boutique artisanale réalisée avec PostgreSQL, Node.js, Express et JavaScript. Le catalogue, la pièce vedette et les coups de cœur viennent de l'API; contact, newsletter et commandes sont enregistrés en base des données.
 
 ## Prérequis
 
